@@ -101,7 +101,7 @@ Run:
 git -c safe.directory=D:/git status --short
 ```
 
-Expected: output includes `?? git-test/` and does not include `.env`.
+Expected: output includes `?? git-test/` and does not include `.env`. Unrelated user files may remain untracked.
 
 - [ ] **Step 4: Commit the placeholder**
 
@@ -130,4 +130,4 @@ git -c safe.directory=D:/git ls-files --error-unmatch .gitignore git-test/.gitke
 git -c safe.directory=D:/git status --short --branch
 ```
 
-Expected: `.env` is matched by `.gitignore`; both intended files are tracked; the working tree has no uncommitted changes and `main` is ahead of `origin/main` only by the new local commits.
+Expected: `.env` is matched by `.gitignore`; both intended files are tracked; neither `.gitignore` nor `git-test/.gitkeep` has uncommitted changes. Unrelated user files may remain untracked, and `main` is ahead of `origin/main` only by the new local commits.
